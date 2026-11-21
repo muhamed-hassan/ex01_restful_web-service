@@ -9,6 +9,7 @@ import org.springframework.stereotype.Component;
 
 import app.infrastructure.configuration.WebValidatorsLoader;
 import app.persistence.entities.NumericValidationRule;
+import app.persistence.entities.NumericValidationRule.ComparisonOperator;
 import app.persistence.entities.TextualValidationRule;
 import app.persistence.entities.ValidationRule;
 import app.web.controllers.error_handler.WebValidationException;
@@ -97,8 +98,11 @@ public class CustomerValidator {
 			errors.put(dobField, errMsgOfDobField);
 		}
 		
-		NumericValidationRule numericValidationRuleOfBalanceField = (NumericValidationRule) validationRules.get(balanceField);		
-		if (customerCreateModel.getBalance() != 1000) { // TODO: try to move it to DB in NumericValidationRule
+		NumericValidationRule numericValidationRuleOfBalanceField = (NumericValidationRule) validationRules.get(balanceField);	
+		boolean validationResult = isNumericValueValid(customerCreateModel.getBalance(), 
+				numericValidationRuleOfBalanceField.getValidationComparisonOperator(), 
+				numericValidationRuleOfBalanceField.getValidationThresholdValue());
+		if (validationResult) {
 			errors.put(balanceField, numericValidationRuleOfBalanceField.getValidationMessage());
 		}
 		
@@ -134,8 +138,11 @@ public class CustomerValidator {
 		LinkedHashMap<String, String> errors = new LinkedHashMap<String, String>(0);
 		
 		
-		NumericValidationRule numericValidationRuleOfAmountField = (NumericValidationRule) validationRules.get(amountField);
-		if (newLoanCreateModel.getAmount() <= 0) { // TODO: try to move it to DB in NumericValidationRule
+		NumericValidationRule numericValidationRuleOfAmountField = (NumericValidationRule) validationRules.get(amountField);		
+		boolean validationResult = isNumericValueValid(newLoanCreateModel.getAmount(), 
+				numericValidationRuleOfAmountField.getValidationComparisonOperator(), 
+				numericValidationRuleOfAmountField.getValidationThresholdValue());		
+		if (validationResult) {
 			errors.put(amountField, numericValidationRuleOfAmountField.getValidationMessage());
 		}
 		
@@ -156,7 +163,10 @@ public class CustomerValidator {
 		
 		
 		NumericValidationRule numericValidationRuleOfAmountField = (NumericValidationRule) validationRules.get(amountField);
-		if (newTransactionCreateModel.getAmount() <= 0) { // TODO: try to move it to DB in NumericValidationRule
+		boolean validationResult = isNumericValueValid(newTransactionCreateModel.getAmount(), 
+				numericValidationRuleOfAmountField.getValidationComparisonOperator(), 
+				numericValidationRuleOfAmountField.getValidationThresholdValue());
+		if (validationResult) {
 			errors.put(amountField, numericValidationRuleOfAmountField.getValidationMessage());
 		}
 		
@@ -236,6 +246,39 @@ public class CustomerValidator {
 		}
 		
 		return errorMessage;
+	}
+	
+	private boolean isNumericValueValid(float fieldValue, String validationComparisonOperator, float validationThresholdValue) {
+		
+		boolean validationResult = false;
+		
+		if (ComparisonOperator.EQ.getOperator().equals(validationComparisonOperator)) {
+		
+			validationResult = fieldValue == validationThresholdValue;
+			
+		} else if (ComparisonOperator.NE.getOperator().equals(validationComparisonOperator)) {
+			
+			validationResult = fieldValue != validationThresholdValue;
+			
+		} else if (ComparisonOperator.GE.getOperator().equals(validationComparisonOperator)) {
+			
+			validationResult = fieldValue >= validationThresholdValue;
+			
+		} else if (ComparisonOperator.LE.getOperator().equals(validationComparisonOperator)) {
+			
+			validationResult = fieldValue <= validationThresholdValue;
+			
+		} else if (ComparisonOperator.GT.getOperator().equals(validationComparisonOperator)) {
+			
+			validationResult = fieldValue > validationThresholdValue;
+			
+		} else if (ComparisonOperator.LT.getOperator().equals(validationComparisonOperator)) {
+			
+			validationResult = fieldValue < validationThresholdValue;
+			
+		}
+					
+		return validationResult;
 	}
 	
 	private void finalizeValidation(LinkedHashMap<String, String> errors) {
