@@ -1,5 +1,7 @@
 package app.web.controllers.validators;
 
+import java.lang.reflect.InvocationTargetException;
+import java.lang.reflect.Method;
 import java.util.LinkedHashMap;
 
 import javax.annotation.PostConstruct;
@@ -36,193 +38,38 @@ public class CustomerValidator {
 		validationRules = validationRulesOfValidators.get(this.getClass().getSimpleName());
 	}
 	
-	private String nameField = "name";
-	private String nationalIdField = "nationalId";	
-	private String mobileField = "mobile";
-	private String emailField = "email";
-	private String mailingAddressField = "mailingAddress";
-	private String dobField = "dateOfBirth";
-	private String balanceField = "balance";
-	private String joinedOnField = "joinedOn";
-	private String beneficiaryAccountNumberField = "beneficiaryAccountNumber";
-	private String notesField = "notes";	
-	private String dateOfIssuanceField = "dateOfIssuance"; 
-	private String amountField = "amount";
-	private String borrowingDateField = "borrowingDate"; 
-	private String occurredOnField = "occurredOn"; 
-	
 	public void validateCustomerCreateModel(CustomerCreateModel customerCreateModel) {
 		
-		LinkedHashMap<String, String> errors = new LinkedHashMap<String, String>(0);
-		
-		
-		TextualValidationRule textualValidationRuleOfNameField = (TextualValidationRule) validationRules.get(nameField);		
-		String errMsgOfNameField = getErrMsgIfAny(customerCreateModel.getName(), textualValidationRuleOfNameField.getRequiredMessage(), 
-				textualValidationRuleOfNameField.getValidationRegexPattern(), textualValidationRuleOfNameField.getValidationMessage());
-		if (errMsgOfNameField != null) {
-			errors.put(nameField, errMsgOfNameField);
-		}
-		
-		TextualValidationRule textualValidationRuleOfNationalIdField = (TextualValidationRule) validationRules.get(nationalIdField);
-		String errMsgOfNationalIdField = getErrMsgIfAny(customerCreateModel.getNationalId(), textualValidationRuleOfNationalIdField.getRequiredMessage(), 
-				textualValidationRuleOfNationalIdField.getValidationRegexPattern(), textualValidationRuleOfNationalIdField.getValidationMessage());
-		if (errMsgOfNationalIdField != null) {
-			errors.put(nationalIdField, errMsgOfNationalIdField);
-		}
-		
-		TextualValidationRule textualValidationRuleOfMobileField = (TextualValidationRule) validationRules.get(mobileField);
-		String errMsgOfMobileField = getErrMsgIfAny(customerCreateModel.getMobile(), textualValidationRuleOfMobileField.getRequiredMessage(), 
-				textualValidationRuleOfMobileField.getValidationRegexPattern(), textualValidationRuleOfMobileField.getValidationMessage());
-		if (errMsgOfMobileField != null) {
-			errors.put(mobileField, errMsgOfMobileField);
-		}
-		
-		TextualValidationRule textualValidationRuleOfEmailField = (TextualValidationRule) validationRules.get(emailField);
-		String errMsgOfEmailField = getErrMsgIfAny(customerCreateModel.getEmail(), textualValidationRuleOfEmailField.getRequiredMessage(), 
-				textualValidationRuleOfEmailField.getValidationRegexPattern(), textualValidationRuleOfEmailField.getValidationMessage());
-		if (errMsgOfEmailField != null) {
-			errors.put(emailField, errMsgOfEmailField);
-		}
-		
-		TextualValidationRule textualValidationRuleOfMailingAddressField = (TextualValidationRule) validationRules.get(mailingAddressField);
-		String errMsgOfMailingAddressField = getErrMsgIfAny(customerCreateModel.getMailingAddress(), textualValidationRuleOfMailingAddressField.getRequiredMessage(), 
-				textualValidationRuleOfMailingAddressField.getValidationRegexPattern(), textualValidationRuleOfMailingAddressField.getValidationMessage());
-		if (errMsgOfMailingAddressField != null) {
-			errors.put(mailingAddressField, errMsgOfMailingAddressField);
-		}
-		
-		TextualValidationRule textualValidationRuleOfDobField = (TextualValidationRule) validationRules.get(dobField);
-		String errMsgOfDobField = getErrMsgIfAny(customerCreateModel.getDateOfBirth(), textualValidationRuleOfDobField.getRequiredMessage(), 
-				textualValidationRuleOfDobField.getValidationRegexPattern(), textualValidationRuleOfDobField.getValidationMessage());
-		if (errMsgOfDobField != null) {
-			errors.put(dobField, errMsgOfDobField);
-		}
-		
-		NumericValidationRule numericValidationRuleOfBalanceField = (NumericValidationRule) validationRules.get(balanceField);	
-		boolean validationResult = isNumericValueValid(customerCreateModel.getBalance(), 
-				numericValidationRuleOfBalanceField.getValidationComparisonOperator(), 
-				numericValidationRuleOfBalanceField.getValidationThresholdValue());
-		if (validationResult) {
-			errors.put(balanceField, numericValidationRuleOfBalanceField.getValidationMessage());
-		}
-		
-		TextualValidationRule textualValidationRuleOfJoinedOnField = (TextualValidationRule) validationRules.get(joinedOnField);
-		String errMsgOfJoinedOnField = getErrMsgIfAny(customerCreateModel.getJoinedOn(), textualValidationRuleOfJoinedOnField.getRequiredMessage(), 
-				textualValidationRuleOfJoinedOnField.getValidationRegexPattern(), textualValidationRuleOfJoinedOnField.getValidationMessage());
-		if (errMsgOfJoinedOnField != null) {
-			errors.put(joinedOnField, errMsgOfJoinedOnField);
-		}
-		
+		LinkedHashMap<String, String> errors = initializeModelValidation(customerCreateModel);
 		
 		finalizeValidation(errors);
 	}
 	
 	public void validateNewBankCardCreateModel(NewBankCardCreateModel newBankCardCreateModel) {
-		
-		LinkedHashMap<String, String> errors = new LinkedHashMap<String, String>(0);
-		
-		
-		TextualValidationRule textualValidationRuleOfDateOfIssuanceField = (TextualValidationRule) validationRules.get(dateOfIssuanceField);
-		String errMsgOfDateOfIssuanceField = getErrMsgIfAny(newBankCardCreateModel.getDateOfIssuance(), textualValidationRuleOfDateOfIssuanceField.getRequiredMessage(), 
-				textualValidationRuleOfDateOfIssuanceField.getValidationRegexPattern(), textualValidationRuleOfDateOfIssuanceField.getValidationMessage());
-		if (errMsgOfDateOfIssuanceField != null) {
-			errors.put(dateOfIssuanceField, errMsgOfDateOfIssuanceField);
-		}
-		
+
+		LinkedHashMap<String, String> errors = initializeModelValidation(newBankCardCreateModel);
 		
 		finalizeValidation(errors);
 	}
 	
 	public void validateNewLoanCreateModel(NewLoanCreateModel newLoanCreateModel) {
 		
-		LinkedHashMap<String, String> errors = new LinkedHashMap<String, String>(0);
-		
-		
-		NumericValidationRule numericValidationRuleOfAmountField = (NumericValidationRule) validationRules.get(amountField);		
-		boolean validationResult = isNumericValueValid(newLoanCreateModel.getAmount(), 
-				numericValidationRuleOfAmountField.getValidationComparisonOperator(), 
-				numericValidationRuleOfAmountField.getValidationThresholdValue());		
-		if (validationResult) {
-			errors.put(amountField, numericValidationRuleOfAmountField.getValidationMessage());
-		}
-		
-		TextualValidationRule textualValidationRuleOfBorrowingDateField = (TextualValidationRule) validationRules.get(borrowingDateField);
-		String errMsgOfBorrowingDateField = getErrMsgIfAny(newLoanCreateModel.getBorrowingDate(), textualValidationRuleOfBorrowingDateField.getRequiredMessage(), 
-				textualValidationRuleOfBorrowingDateField.getValidationRegexPattern(), textualValidationRuleOfBorrowingDateField.getValidationMessage());
-		if (errMsgOfBorrowingDateField != null) {
-			errors.put(borrowingDateField, errMsgOfBorrowingDateField);
-		}
-		
+		LinkedHashMap<String, String> errors = initializeModelValidation(newLoanCreateModel);
 		
 		finalizeValidation(errors);
 	}
 	
 	public void validateNewTransactionCreateModel(NewTransactionCreateModel newTransactionCreateModel) {
 		
-		LinkedHashMap<String, String> errors = new LinkedHashMap<String, String>(0);
-		
-		
-		NumericValidationRule numericValidationRuleOfAmountField = (NumericValidationRule) validationRules.get(amountField);
-		boolean validationResult = isNumericValueValid(newTransactionCreateModel.getAmount(), 
-				numericValidationRuleOfAmountField.getValidationComparisonOperator(), 
-				numericValidationRuleOfAmountField.getValidationThresholdValue());
-		if (validationResult) {
-			errors.put(amountField, numericValidationRuleOfAmountField.getValidationMessage());
-		}
-		
-		TextualValidationRule textualValidationRuleOfOccurredOnField = (TextualValidationRule) validationRules.get(occurredOnField);
-		String errMsgOfOccurredOnField = getErrMsgIfAny(newTransactionCreateModel.getOccurredOn(), textualValidationRuleOfOccurredOnField.getRequiredMessage(), 
-				textualValidationRuleOfOccurredOnField.getValidationRegexPattern(), textualValidationRuleOfOccurredOnField.getValidationMessage());
-		if (errMsgOfOccurredOnField != null) {
-			errors.put(occurredOnField, errMsgOfOccurredOnField);
-		}
-		
-		TextualValidationRule textualValidationRuleOfBeneficiaryAccountNumberField = (TextualValidationRule) validationRules.get(beneficiaryAccountNumberField);
-		String errMsgOfBeneficiaryAccountNumberField = getErrMsgIfAny(newTransactionCreateModel.getBeneficiaryAccountNumber(), 
-				textualValidationRuleOfBeneficiaryAccountNumberField.getRequiredMessage(), textualValidationRuleOfBeneficiaryAccountNumberField.getValidationRegexPattern(), 
-				textualValidationRuleOfBeneficiaryAccountNumberField.getValidationMessage());
-		if (errMsgOfBeneficiaryAccountNumberField != null) {
-			errors.put(beneficiaryAccountNumberField, errMsgOfBeneficiaryAccountNumberField);
-		}
-		
-		TextualValidationRule textualValidationRuleOfNotesField = (TextualValidationRule) validationRules.get(notesField);
-		String errMsgOfNotesField = getErrMsgIfAny(newTransactionCreateModel.getNotes(), textualValidationRuleOfNotesField.getRequiredMessage(), 
-				textualValidationRuleOfNotesField.getValidationRegexPattern(), textualValidationRuleOfNotesField.getValidationMessage());
-		if (errMsgOfNotesField != null) {
-			errors.put(notesField, errMsgOfNotesField);
-		}
-		
+		LinkedHashMap<String, String> errors = initializeModelValidation(newTransactionCreateModel);
 		
 		finalizeValidation(errors);
 	}
 	
 	public void validateCustomerUpdateModel(CustomerUpdateModel customerUpdateModel) {
 		
-		LinkedHashMap<String, String> errors = new LinkedHashMap<String, String>(0);
+		LinkedHashMap<String, String> errors = initializeModelValidation(customerUpdateModel);
 		
-		
-		TextualValidationRule textualValidationRuleOfMobileField = (TextualValidationRule) validationRules.get(mobileField);
-		String errMsgOfMobileField = getErrMsgIfAny(customerUpdateModel.getMobile(), textualValidationRuleOfMobileField.getRequiredMessage(), 
-				textualValidationRuleOfMobileField.getValidationRegexPattern(), textualValidationRuleOfMobileField.getValidationMessage());
-		if (errMsgOfMobileField != null) {
-			errors.put(mobileField, errMsgOfMobileField);
-		}
-		
-		TextualValidationRule textualValidationRuleOfEmailField = (TextualValidationRule) validationRules.get(emailField);
-		String errMsgOfEmailField = getErrMsgIfAny(customerUpdateModel.getEmail(), textualValidationRuleOfEmailField.getRequiredMessage(), 
-				textualValidationRuleOfEmailField.getValidationRegexPattern(), textualValidationRuleOfEmailField.getValidationMessage());
-		if (errMsgOfEmailField != null) {
-			errors.put(emailField, errMsgOfEmailField);
-		}
-		
-		TextualValidationRule textualValidationRuleOfMailingAddressField = (TextualValidationRule) validationRules.get(mailingAddressField);
-		String errMsgOfMailingAddressField = getErrMsgIfAny(customerUpdateModel.getMailingAddress(), textualValidationRuleOfMailingAddressField.getRequiredMessage(), 
-				textualValidationRuleOfMailingAddressField.getValidationRegexPattern(), textualValidationRuleOfMailingAddressField.getValidationMessage());
-		if (errMsgOfMailingAddressField != null) {
-			errors.put(mailingAddressField, errMsgOfMailingAddressField);
-		}
-		
-
 		finalizeValidation(errors);
 	}
 	
@@ -279,6 +126,53 @@ public class CustomerValidator {
 		}
 					
 		return validationResult;
+	}
+	
+	private <M> LinkedHashMap<String, String> initializeModelValidation(M model) {
+		
+		LinkedHashMap<String, String> errors = new LinkedHashMap<String, String>(0);
+		
+		try {
+
+			Method[] functionsOfTheModel = model.getClass().getMethods();
+			for (int cursor = 0; cursor < functionsOfTheModel.length; cursor++) {
+
+				Method function = functionsOfTheModel[cursor];
+				String functionName = function.getName();
+				if (functionName.startsWith("get") && function.getDeclaringClass() != Object.class) {
+
+					String fieldName = functionName.substring(3);
+					fieldName = Character.toLowerCase(fieldName.charAt(0)) + fieldName.substring(1);
+					Object retrievedValue = functionsOfTheModel[cursor].invoke(model);
+					
+					ValidationRule validationRule = validationRules.get(fieldName);
+					
+					if (validationRule instanceof TextualValidationRule) {
+						
+						TextualValidationRule textualValidationRule = (TextualValidationRule) validationRule;
+						String errMsg = getErrMsgIfAny((String) retrievedValue, textualValidationRule.getRequiredMessage(),
+								 						textualValidationRule.getValidationRegexPattern(), textualValidationRule.getValidationMessage()); 
+						if (errMsg != null) {
+							errors.put(fieldName, errMsg);
+						}
+						
+					} else if (validationRule instanceof NumericValidationRule) {
+						
+						NumericValidationRule numericValidationRule = (NumericValidationRule) validationRule;
+						
+						boolean validationResult = isNumericValueValid((float) retrievedValue, numericValidationRule.getValidationComparisonOperator(), 
+																		numericValidationRule.getValidationThresholdValue());
+						if (validationResult) {
+							errors.put(fieldName, numericValidationRule.getValidationMessage());
+						}
+						
+					}
+				}
+			}
+
+		} catch (IllegalAccessException | IllegalArgumentException | InvocationTargetException | SecurityException e) {}
+		
+		return errors;
 	}
 	
 	private void finalizeValidation(LinkedHashMap<String, String> errors) {
