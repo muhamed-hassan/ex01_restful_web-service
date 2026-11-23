@@ -9,7 +9,7 @@ import javax.annotation.PostConstruct;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
 
-import app.infrastructure.configuration.WebValidatorsLoader;
+import app.infrastructure.configuration.WebValidatorsSettings;
 import app.persistence.entities.NumericValidationRule;
 import app.persistence.entities.NumericValidationRule.ComparisonOperator;
 import app.persistence.entities.TextualValidationRule;
@@ -25,7 +25,7 @@ import app.web.controllers.models.NewTransactionCreateModel;
 public class CustomerValidator {
 	
 	@Autowired
-	private WebValidatorsLoader webValidatorsLoader;
+	private WebValidatorsSettings webValidatorsSettings;
 	
 	private LinkedHashMap<String, ValidationRule> validationRules;
 	
@@ -33,7 +33,7 @@ public class CustomerValidator {
 	public void initValidationRules() {
 		
 		LinkedHashMap<String, LinkedHashMap<String, ValidationRule>> validationRulesOfValidators = 
-				webValidatorsLoader.getValidationRulesOfValidators();
+				webValidatorsSettings.getValidationRulesOfValidators();
 		
 		validationRules = validationRulesOfValidators.get(this.getClass().getSimpleName());
 	}
