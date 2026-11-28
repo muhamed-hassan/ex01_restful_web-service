@@ -1,4 +1,4 @@
-package app.infrastructure.configuration;
+package app.infrastructure.configurations;
 
 import java.text.SimpleDateFormat;
 

@@ -1,6 +1,7 @@
 package app.persistence.entities;
 
 import java.util.Date;
+import java.util.Objects;
 
 import javax.persistence.Column;
 import javax.persistence.Entity;
@@ -94,6 +95,11 @@ public class InitiatedTransaction {
 
 	public void setNotes(String notes) {
 		this.notes = notes;
+	}
+	
+	@Override
+	public int hashCode() {
+		return Objects.hash(id);
 	}
 
 	@Override

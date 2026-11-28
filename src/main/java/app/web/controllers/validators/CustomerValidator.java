@@ -9,7 +9,7 @@ import javax.annotation.PostConstruct;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
 
-import app.infrastructure.configuration.WebValidatorsSettings;
+import app.infrastructure.configurations.WebValidatorsSettings;
 import app.persistence.entities.NumericValidationRule;
 import app.persistence.entities.NumericValidationRule.ComparisonOperator;
 import app.persistence.entities.TextualValidationRule;
