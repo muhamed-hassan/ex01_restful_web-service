@@ -1,17 +1,17 @@
-package app.web.controllers.models;
+package app.web.controllers.models.customer;
 
 import java.util.Objects;
 
 import com.fasterxml.jackson.annotation.JsonPropertyOrder;
 
-@JsonPropertyOrder({ "id", "amount", "borrowingDate", "type" })
-public class BorrowedLoanReadModel {
+@JsonPropertyOrder({ "id", "amount", "occurredOn", "type" })
+public class InitiatedTransactionReadModel {
 	
 	private int id;
 	
 	private float amount;
 	
-	private String borrowingDate; // yyyy-MM-dd
+	private String occurredOn; // yyyy-MM-dd
 
 	private String type;
 	
@@ -31,12 +31,12 @@ public class BorrowedLoanReadModel {
 		this.amount = amount;
 	}
 
-	public String getBorrowingDate() {
-		return borrowingDate;
+	public String getOccurredOn() {
+		return occurredOn;
 	}
 
-	public void setBorrowingDate(String borrowingDate) {
-		this.borrowingDate = borrowingDate;
+	public void setOccurredOn(String occurredOn) {
+		this.occurredOn = occurredOn;
 	}
 	
 	public String getType() {
@@ -63,7 +63,7 @@ public class BorrowedLoanReadModel {
 		if (getClass() != object.getClass()) {
 			return false;
 		}
-		BorrowedLoanReadModel other = (BorrowedLoanReadModel) object;
+		InitiatedTransactionReadModel other = (InitiatedTransactionReadModel) object;
 		return id == other.getId();
 	}
 

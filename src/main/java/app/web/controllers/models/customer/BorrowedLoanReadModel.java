@@ -1,16 +1,18 @@
-package app.web.controllers.models;
+package app.web.controllers.models.customer;
 
 import java.util.Objects;
 
 import com.fasterxml.jackson.annotation.JsonPropertyOrder;
 
-@JsonPropertyOrder({ "id", "dateOfIssuance", "type"})
-public class IssuedBankCardReadModel {
+@JsonPropertyOrder({ "id", "amount", "borrowingDate", "type" })
+public class BorrowedLoanReadModel {
 	
-	private int id;	
+	private int id;
 	
-	private String dateOfIssuance; // yyyy-MM-dd
+	private float amount;
 	
+	private String borrowingDate; // yyyy-MM-dd
+
 	private String type;
 	
 	public int getId() {
@@ -21,12 +23,20 @@ public class IssuedBankCardReadModel {
 		this.id = id;
 	}
 
-	public String getDateOfIssuance() {
-		return dateOfIssuance;
+	public float getAmount() {
+		return amount;
 	}
 
-	public void setDateOfIssuance(String dateOfIssuance) {
-		this.dateOfIssuance = dateOfIssuance;
+	public void setAmount(float amount) {
+		this.amount = amount;
+	}
+
+	public String getBorrowingDate() {
+		return borrowingDate;
+	}
+
+	public void setBorrowingDate(String borrowingDate) {
+		this.borrowingDate = borrowingDate;
 	}
 	
 	public String getType() {
@@ -36,7 +46,7 @@ public class IssuedBankCardReadModel {
 	public void setType(String type) {
 		this.type = type;
 	}
-
+	
 	@Override
 	public int hashCode() {
 		return Objects.hash(id);
@@ -53,7 +63,7 @@ public class IssuedBankCardReadModel {
 		if (getClass() != object.getClass()) {
 			return false;
 		}
-		IssuedBankCardReadModel other = (IssuedBankCardReadModel) object;
+		BorrowedLoanReadModel other = (BorrowedLoanReadModel) object;
 		return id == other.getId();
 	}
 

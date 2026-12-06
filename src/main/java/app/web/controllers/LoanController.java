@@ -11,7 +11,7 @@ import org.springframework.web.bind.annotation.RestController;
 
 import app.domain.AdministrativeService;
 import app.persistence.entities.Loan;
-import app.web.controllers.models.LoanReadModel;
+import app.web.controllers.models.administrative.LoanReadModel;
 import app.web.controllers.transformers.LoanTransformer;
 
 @RequestMapping("loans")

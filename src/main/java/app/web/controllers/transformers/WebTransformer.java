@@ -10,7 +10,7 @@ import java.util.Date;
 
 import org.springframework.beans.factory.annotation.Autowired;
 
-public class BaseTransformer<E, M> {
+public abstract class WebTransformer<E, M> {
 	
 	@Autowired
 	protected SimpleDateFormat simpleDateFormat;
@@ -69,8 +69,6 @@ public class BaseTransformer<E, M> {
 		
 		return date;
 	}	
-	
-	/* ******************************************************************************************************************************* */
 
 	private Class<M> getClassOfUsedModel() {
 		

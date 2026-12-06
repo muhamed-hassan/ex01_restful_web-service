@@ -1,4 +1,4 @@
-package app.infrastructure.configurations;
+package app.infrastructure.configurations.security;
 
 import java.io.IOException;
 

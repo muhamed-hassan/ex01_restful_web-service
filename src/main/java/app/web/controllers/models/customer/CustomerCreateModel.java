@@ -1,4 +1,4 @@
-package app.web.controllers.models;
+package app.web.controllers.models.customer;
 
 import com.fasterxml.jackson.annotation.JsonPropertyOrder;
 

@@ -11,7 +11,7 @@ import org.springframework.web.bind.annotation.RestController;
 
 import app.domain.AdministrativeService;
 import app.persistence.entities.BankCard;
-import app.web.controllers.models.BankCardReadModel;
+import app.web.controllers.models.administrative.BankCardReadModel;
 import app.web.controllers.transformers.BankCardTransformer;
 
 @RequestMapping("bank-cards")

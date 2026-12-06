@@ -1,12 +1,12 @@
-package app.web.controllers.models;
+package app.web.controllers.models.administrative;
 
 import java.util.Objects;
 
 import com.fasterxml.jackson.annotation.JsonPropertyOrder;
 
 @JsonPropertyOrder({ "id", "type" })
-public class BankCardReadModel {
-	
+public class LoanReadModel {
+
 	private int id;
 	
 	private String type;
@@ -43,7 +43,7 @@ public class BankCardReadModel {
 		if (getClass() != object.getClass()) {
 			return false;
 		}
-		BankCardReadModel other = (BankCardReadModel) object;
+		LoanReadModel other = (LoanReadModel) object;
 		return id == other.getId();
 	}
 	

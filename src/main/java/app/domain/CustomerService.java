@@ -27,8 +27,8 @@ import app.persistence.repositories.IbanConfigurationRepository;
 import app.persistence.repositories.InitiatedTransactionRepository;
 import app.persistence.repositories.IssuedBankCardRepository;
 import app.persistence.repositories.LoanRepository;
-import app.web.controllers.models.CustomerUpdateModel;
-import app.web.controllers.models.NewTransactionCreateModel;
+import app.web.controllers.models.customer.CustomerUpdateModel;
+import app.web.controllers.models.customer.InitiatedTransactionCreateModel;
 
 @Service
 public class CustomerService {
@@ -58,15 +58,15 @@ public class CustomerService {
 	private IbanConfigurationRepository ibanConfigurationRepository;
 	
 	@Transactional
-	public void openBankAccount(Customer newCustomer) {
+	public void openBankAccount(Customer customer) {
 		
 		Random random = new Random(System.currentTimeMillis());        
 		long generatedNumber = Math.abs(random.nextLong());		        
 		String generatedNumberString = generatedNumber + "";
 		String accountNumber = generatedNumberString.substring(0, 8);
-		newCustomer.getBankAccountInformation().setAccountNumber(accountNumber);
+		customer.getBankAccountInformation().setAccountNumber(accountNumber);
 		
-		customerRepository.save(newCustomer);		
+		customerRepository.save(customer);		
 	}
 	
 	@Transactional
@@ -76,12 +76,12 @@ public class CustomerService {
 		
 		BankCard selectedBankCardType = bankCardRepository.findById(bankCardTypeId);
 				
-		IssuedBankCard newBankCard = new IssuedBankCard();
-		newBankCard.setIssuer(issuer);
-		newBankCard.setBankCard(selectedBankCardType);
-		newBankCard.setDateOfIssuance(dateOfIssuance);
+		IssuedBankCard issuedBankCard = new IssuedBankCard();
+		issuedBankCard.setIssuer(issuer);
+		issuedBankCard.setBankCard(selectedBankCardType);
+		issuedBankCard.setDateOfIssuance(dateOfIssuance);
 		
-		issuedBankCardRepository.save(newBankCard);		
+		issuedBankCardRepository.save(issuedBankCard);		
 	}
 	
 	@Transactional
@@ -101,61 +101,61 @@ public class CustomerService {
 	}
 	
 	@Transactional
-	public void initiateTransaction(int initiatorId, int bankTransactionTypeId, NewTransactionCreateModel newTransactionCreateModel, Date occurredOn) {
+	public void initiateTransaction(int initiatorId, int bankTransactionTypeId, InitiatedTransactionCreateModel initiatedTransactionCreateModel, Date occurredOn) {
 				
 		BankTransaction bankTransactionType = bankTransactionRepository.findById(bankTransactionTypeId);
 				
 		InitiatedTransaction initiatedTransaction = new InitiatedTransaction();
-		initiatedTransaction.setAmount(newTransactionCreateModel.getAmount());
+		initiatedTransaction.setAmount(initiatedTransactionCreateModel.getAmount());
 		initiatedTransaction.setOccurredOn(occurredOn);		
 		initiatedTransaction.setBankTransaction(bankTransactionType);
-		initiatedTransaction.setNotes(newTransactionCreateModel.getNotes());
+		initiatedTransaction.setNotes(initiatedTransactionCreateModel.getNotes());
 		
 		Customer initiator = customerRepository.findById(initiatorId);
 		Customer beneficiary = null;
 		String initiatedTxType = bankTransactionType.getType().toUpperCase();
 		if (TxType.DEPOSIT.name().equals(initiatedTxType)) {
 			
-			if (initiator.getBankAccountInformation().getAccountNumber().equals(newTransactionCreateModel.getBeneficiaryAccountNumber())) {
+			if (initiator.getBankAccountInformation().getAccountNumber().equals(initiatedTransactionCreateModel.getBeneficiaryAccountNumber())) {
 				
 				// initiator and beneficiary will be the same in this case
 				beneficiary = initiator; // deposit to self
 				
 			} else {
 				
-				beneficiary = customerRepository.findByAccountNumber(newTransactionCreateModel.getBeneficiaryAccountNumber());
+				beneficiary = customerRepository.findByAccountNumber(initiatedTransactionCreateModel.getBeneficiaryAccountNumber());
 				validateBeneficiaryExistence(beneficiary);
 				
 			}
 			
-			float adjustedBalanceOfBeneficiary = beneficiary.getBankAccountInformation().getBalance() + newTransactionCreateModel.getAmount();
+			float adjustedBalanceOfBeneficiary = beneficiary.getBankAccountInformation().getBalance() + initiatedTransactionCreateModel.getAmount();
 			beneficiary.getBankAccountInformation().setBalance(adjustedBalanceOfBeneficiary);
 			
 			customerRepository.update(beneficiary);
 			
 		} else if (TxType.WITHDRAWAL.name().equals(initiatedTxType)) {
 			
-			validateInitiatorBalance(initiator.getBankAccountInformation().getBalance(), newTransactionCreateModel.getAmount());
+			validateInitiatorBalance(initiator.getBankAccountInformation().getBalance(), initiatedTransactionCreateModel.getAmount());
 			
 			beneficiary = initiator;
 			
-			float adjustedBalanceOfBeneficiary = beneficiary.getBankAccountInformation().getBalance() - newTransactionCreateModel.getAmount();
+			float adjustedBalanceOfBeneficiary = beneficiary.getBankAccountInformation().getBalance() - initiatedTransactionCreateModel.getAmount();
 			beneficiary.getBankAccountInformation().setBalance(adjustedBalanceOfBeneficiary);
 			
 			customerRepository.update(beneficiary);
 			
 		} else if (TxType.TRANSFER.name().equals(initiatedTxType)) {
 		    
-			validateInitiatorBalance(initiator.getBankAccountInformation().getBalance(), newTransactionCreateModel.getAmount());
+			validateInitiatorBalance(initiator.getBankAccountInformation().getBalance(), initiatedTransactionCreateModel.getAmount());
 			
-			beneficiary = customerRepository.findByAccountNumber(newTransactionCreateModel.getBeneficiaryAccountNumber());
+			beneficiary = customerRepository.findByAccountNumber(initiatedTransactionCreateModel.getBeneficiaryAccountNumber());
 			validateBeneficiaryExistence(beneficiary);
 			
-			float adjustedBalanceOfInitiator = initiator.getBankAccountInformation().getBalance() - newTransactionCreateModel.getAmount();
+			float adjustedBalanceOfInitiator = initiator.getBankAccountInformation().getBalance() - initiatedTransactionCreateModel.getAmount();
 			initiator.getBankAccountInformation().setBalance(adjustedBalanceOfInitiator);
 			customerRepository.update(initiator);
 			
-			float adjustedBalanceOfBeneficiary = beneficiary.getBankAccountInformation().getBalance() + newTransactionCreateModel.getAmount();
+			float adjustedBalanceOfBeneficiary = beneficiary.getBankAccountInformation().getBalance() + initiatedTransactionCreateModel.getAmount();
 			beneficiary.getBankAccountInformation().setBalance(adjustedBalanceOfBeneficiary);
 			customerRepository.update(beneficiary);
 			
@@ -185,8 +185,8 @@ public class CustomerService {
 		ArrayList<Object[]> rawDataOfBorrowedLoans = borrowedLoanRepository.findTheLast5BorrowedLoansThatBelongsToCustomerOf(customerId);
 		rawRecordPart2[1] = rawDataOfBorrowedLoans;
 		
-		ArrayList<Object[]> rawDataOfTransactions = initiatedTransactionRepository.findTheLast5TransactionsThatBelongsToCustomerOf(customerId);
-		rawRecordPart2[2] = rawDataOfTransactions;
+		ArrayList<Object[]> rawDataOfInitiatedTransactions = initiatedTransactionRepository.findTheLast5InitiatedTransactionsThatBelongsToCustomerOf(customerId);
+		rawRecordPart2[2] = rawDataOfInitiatedTransactions;
 		
 		
 		Object[] rawRecord = new Object[12];

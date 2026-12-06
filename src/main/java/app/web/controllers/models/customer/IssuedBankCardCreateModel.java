@@ -1,6 +1,6 @@
-package app.web.controllers.models;
+package app.web.controllers.models.customer;
 
-public class NewBankCardCreateModel {
+public class IssuedBankCardCreateModel {
 	
 	private String dateOfIssuance; // yyyy-MM-dd
 

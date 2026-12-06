@@ -1,4 +1,4 @@
-package app.web.controllers.models;
+package app.web.controllers.models.customer;
 
 import java.util.ArrayList;
 
@@ -24,7 +24,7 @@ public class DetailedViewOfCustomerReadModel extends CustomerModel {
 	
 	private ArrayList<BorrowedLoanReadModel> last5BorrowedLoans;
 	
-	private ArrayList<TransactionReadModel> last5Transactions;
+	private ArrayList<InitiatedTransactionReadModel> last5Transactions;
 
 	public String getName() {
 		return name;
@@ -90,11 +90,11 @@ public class DetailedViewOfCustomerReadModel extends CustomerModel {
 		this.last5BorrowedLoans = last5BorrowedLoans;
 	}
 
-	public ArrayList<TransactionReadModel> getLast5Transactions() {
+	public ArrayList<InitiatedTransactionReadModel> getLast5Transactions() {
 		return last5Transactions;
 	}
 
-	public void setLast5Transactions(ArrayList<TransactionReadModel> last5Transactions) {
+	public void setLast5Transactions(ArrayList<InitiatedTransactionReadModel> last5Transactions) {
 		this.last5Transactions = last5Transactions;
 	}
 	

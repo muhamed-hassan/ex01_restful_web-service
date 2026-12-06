@@ -5,6 +5,6 @@ import org.springframework.stereotype.Component;
 import app.persistence.entities.IssuedBankCard;
 
 @Component
-public class IssuedBankCardTransformer extends BaseTransformer<IssuedBankCard, Object> {
+public class IssuedBankCardTransformer extends WebTransformer<IssuedBankCard, Object> {
 
 }

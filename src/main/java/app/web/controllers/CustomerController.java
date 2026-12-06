@@ -13,13 +13,13 @@ import org.springframework.web.bind.annotation.RestController;
 
 import app.domain.CustomerService;
 import app.persistence.entities.Customer;
-import app.web.controllers.models.CustomerCreateModel;
-import app.web.controllers.models.CustomerReadModelForUpdate;
-import app.web.controllers.models.CustomerUpdateModel;
-import app.web.controllers.models.DetailedViewOfCustomerReadModel;
-import app.web.controllers.models.NewBankCardCreateModel;
-import app.web.controllers.models.NewLoanCreateModel;
-import app.web.controllers.models.NewTransactionCreateModel;
+import app.web.controllers.models.customer.BorrowedLoanCreateModel;
+import app.web.controllers.models.customer.CustomerCreateModel;
+import app.web.controllers.models.customer.CustomerReadModelForUpdate;
+import app.web.controllers.models.customer.CustomerUpdateModel;
+import app.web.controllers.models.customer.DetailedViewOfCustomerReadModel;
+import app.web.controllers.models.customer.InitiatedTransactionCreateModel;
+import app.web.controllers.models.customer.IssuedBankCardCreateModel;
 import app.web.controllers.transformers.CustomerTransformer;
 import app.web.controllers.transformers.InitiatedTransactionTransformer;
 import app.web.controllers.transformers.IssuedBankCardTransformer;
@@ -31,7 +31,7 @@ import app.web.controllers.validators.CustomerValidator;
 public class CustomerController {
 
 	@Autowired
-	private CustomerService customerService;
+	private CustomerValidator customerValidator;
 	
 	@Autowired
 	private CustomerTransformer customerTransformer;
@@ -46,14 +46,14 @@ public class CustomerController {
 	private InitiatedTransactionTransformer initiatedTransactionTransformer;
 	
 	@Autowired
-	private CustomerValidator customerValidator;
+	private CustomerService customerService;
 	
 	@RequestMapping(method = RequestMethod.POST)
 	public ResponseEntity<Object> openBankAccount(@RequestBody CustomerCreateModel customerCreateModel) {
 		
 		customerValidator.validateCustomerCreateModel(customerCreateModel);	
 		
-		Customer customer = customerTransformer.toCustomer(customerCreateModel);
+		Customer customer = customerTransformer.toEntity(customerCreateModel);
 		
 		customerService.openBankAccount(customer);
 		
@@ -61,11 +61,11 @@ public class CustomerController {
 	}
 	
 	@RequestMapping(method = RequestMethod.POST, value = "{customerId}/new-bank-cards/{bankCardTypeId}")
-	public ResponseEntity<Object> issueBankCard(@PathVariable int customerId, @PathVariable int bankCardTypeId, @RequestBody NewBankCardCreateModel newBankCardCreateModel) {
+	public ResponseEntity<Object> issueBankCard(@PathVariable int customerId, @PathVariable int bankCardTypeId, @RequestBody IssuedBankCardCreateModel issuedBankCardCreateModel) {
 		
-		customerValidator.validateNewBankCardCreateModel(newBankCardCreateModel);
+		customerValidator.validateIssuedBankCardCreateModel(issuedBankCardCreateModel);
 		
-		Date dateOfIssuance = issuedBankCardTransformer.toDate(newBankCardCreateModel.getDateOfIssuance());
+		Date dateOfIssuance = issuedBankCardTransformer.toDate(issuedBankCardCreateModel.getDateOfIssuance());
 		
 		customerService.issueBankCard(customerId, bankCardTypeId, dateOfIssuance);
 		
@@ -73,25 +73,25 @@ public class CustomerController {
 	}
 	
 	@RequestMapping(method = RequestMethod.POST, value = "{customerId}/new-loans/{loanTypeId}")
-	public ResponseEntity<Object> borrowLoan(@PathVariable int customerId, @PathVariable int loanTypeId, @RequestBody NewLoanCreateModel newLoanCreateModel) {
+	public ResponseEntity<Object> borrowLoan(@PathVariable int customerId, @PathVariable int loanTypeId, @RequestBody BorrowedLoanCreateModel borrowedLoanCreateModel) {
 		
-		customerValidator.validateNewLoanCreateModel(newLoanCreateModel);
+		customerValidator.validateBorrowedLoanCreateModel(borrowedLoanCreateModel);
 		
-		Date borrowingDate = loanTransformer.toDate(newLoanCreateModel.getBorrowingDate());
+		Date borrowingDate = loanTransformer.toDate(borrowedLoanCreateModel.getBorrowingDate());
 		
-		customerService.borrowLoan(customerId, loanTypeId, newLoanCreateModel.getAmount(), borrowingDate);
+		customerService.borrowLoan(customerId, loanTypeId, borrowedLoanCreateModel.getAmount(), borrowingDate);
 		
 		return new ResponseEntity<Object>(HttpStatus.CREATED);
 	}
 	
 	@RequestMapping(method = RequestMethod.POST, value = "{initiatorId}/new-transactions/{bankTransactionTypeId}")
-	public ResponseEntity<Object> initiateTransaction(@PathVariable int initiatorId, @PathVariable int bankTransactionTypeId, @RequestBody NewTransactionCreateModel newTransactionCreateModel) {
+	public ResponseEntity<Object> initiateTransaction(@PathVariable int initiatorId, @PathVariable int bankTransactionTypeId, @RequestBody InitiatedTransactionCreateModel initiatedTransactionCreateModel) {
 		
-		customerValidator.validateNewTransactionCreateModel(newTransactionCreateModel);
+		customerValidator.validateInitiatedTransactionCreateModel(initiatedTransactionCreateModel);
 		
-		Date occurredOn = initiatedTransactionTransformer.toDate(newTransactionCreateModel.getOccurredOn());
+		Date occurredOn = initiatedTransactionTransformer.toDate(initiatedTransactionCreateModel.getOccurredOn());
 		
-		customerService.initiateTransaction(initiatorId, bankTransactionTypeId, newTransactionCreateModel, occurredOn);
+		customerService.initiateTransaction(initiatorId, bankTransactionTypeId, initiatedTransactionCreateModel, occurredOn);
 		
 		return new ResponseEntity<Object>(HttpStatus.CREATED);
 	}
@@ -106,7 +106,7 @@ public class CustomerController {
 		return new ResponseEntity<DetailedViewOfCustomerReadModel>(detailedCustomerReadModel, HttpStatus.OK);
 	}
 	
-	@RequestMapping(method = RequestMethod.GET, value = "{customerId}/read-view-for-update")
+	@RequestMapping(method = RequestMethod.GET, value = "{customerId}/read-only-update-view")
 	public ResponseEntity<CustomerReadModelForUpdate> getUpdateViewOfCustomerInformation(@PathVariable int customerId) {
 		
 		Object[] rawRecord = customerService.getUpdateViewOfCustomerInformation(customerId);

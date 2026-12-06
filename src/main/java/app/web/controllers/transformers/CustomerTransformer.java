@@ -9,17 +9,17 @@ import org.springframework.stereotype.Component;
 import app.persistence.entities.BankAccountInformation;
 import app.persistence.entities.ContactInformation;
 import app.persistence.entities.Customer;
-import app.web.controllers.models.BorrowedLoanReadModel;
-import app.web.controllers.models.CustomerCreateModel;
-import app.web.controllers.models.CustomerReadModelForUpdate;
-import app.web.controllers.models.DetailedViewOfCustomerReadModel;
-import app.web.controllers.models.IssuedBankCardReadModel;
-import app.web.controllers.models.TransactionReadModel;
+import app.web.controllers.models.customer.BorrowedLoanReadModel;
+import app.web.controllers.models.customer.CustomerCreateModel;
+import app.web.controllers.models.customer.CustomerReadModelForUpdate;
+import app.web.controllers.models.customer.DetailedViewOfCustomerReadModel;
+import app.web.controllers.models.customer.InitiatedTransactionReadModel;
+import app.web.controllers.models.customer.IssuedBankCardReadModel;
 
 @Component
-public class CustomerTransformer extends BaseTransformer<Customer, Object> {
+public class CustomerTransformer extends WebTransformer<Customer, Object> {
 		
-	public Customer toCustomer(CustomerCreateModel customerCreateModel) {
+	public Customer toEntity(CustomerCreateModel customerCreateModel) {
 		
 		Customer customer = new Customer();
 		customer.setName(customerCreateModel.getName());
@@ -87,21 +87,21 @@ public class CustomerTransformer extends BaseTransformer<Customer, Object> {
 		}
 		detailedViewOfCustomerReadModel.setLast5BorrowedLoans(last5BorrowedLoans);
 		
-		ArrayList<TransactionReadModel> last5Transactions = new ArrayList<TransactionReadModel>();
+		ArrayList<InitiatedTransactionReadModel> last5InitiatedTransactions = new ArrayList<InitiatedTransactionReadModel>();
 		ArrayList<Object[]> rawDataOfTransactions = (ArrayList<Object[]>) rawRecord[11];
 		for (int cursor = 0; cursor < rawDataOfTransactions.size(); cursor++) {
 			
 			Object[] currentTransaction = rawDataOfTransactions.get(cursor);
 			
-			TransactionReadModel transactionReadModel = new TransactionReadModel();
+			InitiatedTransactionReadModel transactionReadModel = new InitiatedTransactionReadModel();
 			transactionReadModel.setId((int) currentTransaction[0]);
 			transactionReadModel.setAmount((float) currentTransaction[1]);						
 			transactionReadModel.setOccurredOn(simpleDateFormat.format((Date) currentTransaction[2]));
 			transactionReadModel.setType((String) currentTransaction[3]);
 			
-			last5Transactions.add(transactionReadModel);
+			last5InitiatedTransactions.add(transactionReadModel);
 		}
-		detailedViewOfCustomerReadModel.setLast5Transactions(last5Transactions);
+		detailedViewOfCustomerReadModel.setLast5Transactions(last5InitiatedTransactions);
 		
 		return detailedViewOfCustomerReadModel;
 	}

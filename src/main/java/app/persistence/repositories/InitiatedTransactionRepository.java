@@ -10,7 +10,7 @@ import lib.persistence.repositories.BaseRepository;
 @Repository
 public class InitiatedTransactionRepository extends BaseRepository<InitiatedTransaction> {
 
-	public ArrayList<Object[]> findTheLast5TransactionsThatBelongsToCustomerOf(int customerId) {
+	public ArrayList<Object[]> findTheLast5InitiatedTransactionsThatBelongsToCustomerOf(int customerId) {
 		
 		String idParam = "idParam";
 		

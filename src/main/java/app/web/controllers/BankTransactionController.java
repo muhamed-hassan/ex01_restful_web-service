@@ -11,7 +11,7 @@ import org.springframework.web.bind.annotation.RestController;
 
 import app.domain.AdministrativeService;
 import app.persistence.entities.BankTransaction;
-import app.web.controllers.models.BankTransactionReadModel;
+import app.web.controllers.models.administrative.BankTransactionReadModel;
 import app.web.controllers.transformers.BankTransactionTransformer;
 
 @RequestMapping("bank-transactions")

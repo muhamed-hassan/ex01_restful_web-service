@@ -1,4 +1,4 @@
-package app.infrastructure.configurations;
+package app.infrastructure.configurations.validators;
 
 import java.util.ArrayList;
 import java.util.LinkedHashMap;

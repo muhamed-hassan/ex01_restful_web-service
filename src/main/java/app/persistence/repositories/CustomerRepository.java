@@ -5,7 +5,7 @@ import java.util.LinkedHashSet;
 import org.springframework.stereotype.Repository;
 
 import app.persistence.entities.Customer;
-import app.web.controllers.models.CustomerUpdateModel;
+import app.web.controllers.models.customer.CustomerUpdateModel;
 import lib.persistence.repositories.BaseRepository;
 
 @Repository
