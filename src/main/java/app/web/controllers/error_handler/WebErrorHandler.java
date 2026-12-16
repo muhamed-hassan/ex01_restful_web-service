@@ -10,7 +10,7 @@ import org.springframework.web.bind.annotation.ExceptionHandler;
 import app.domain.exceptions.DomainValidationException;
 
 @ControllerAdvice
-public class RestErrorHandler {
+public class WebErrorHandler {
 	
 	@ExceptionHandler
     public ResponseEntity<LinkedHashMap<String, String>> handleDomainValidationException(DomainValidationException exception) {

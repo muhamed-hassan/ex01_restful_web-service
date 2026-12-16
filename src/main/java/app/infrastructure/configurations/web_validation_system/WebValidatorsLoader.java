@@ -1,4 +1,4 @@
-package app.infrastructure.configurations.validators;
+package app.infrastructure.configurations.web_validation_system;
 
 import java.util.ArrayList;
 import java.util.LinkedHashMap;
@@ -7,10 +7,10 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 
-import app.persistence.entities.ValidationRule;
-import app.persistence.entities.Validator;
-import app.persistence.repositories.ValidationRuleRepository;
-import app.persistence.repositories.ValidatorRepository;
+import app.persistence.entities.web_validation_system.ValidationRule;
+import app.persistence.entities.web_validation_system.Validator;
+import app.persistence.repositories.web_validation_system.ValidationRuleRepository;
+import app.persistence.repositories.web_validation_system.ValidatorRepository;
 
 @Configuration
 public class WebValidatorsLoader {

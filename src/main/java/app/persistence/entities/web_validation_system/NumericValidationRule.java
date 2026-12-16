@@ -1,4 +1,4 @@
-package app.persistence.entities;
+package app.persistence.entities.web_validation_system;
 
 import javax.persistence.Column;
 import javax.persistence.Entity;

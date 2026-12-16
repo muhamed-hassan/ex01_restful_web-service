@@ -1,4 +1,4 @@
-package app.web.controllers.validators;
+package app.web.controllers.web_validation_system;
 
 import java.util.LinkedHashMap;
 
@@ -13,35 +13,35 @@ import app.web.controllers.models.customer.IssuedBankCardCreateModel;
 @Component
 public class CustomerValidator extends WebValidator {
 	
-	public void validateCustomerCreateModel(CustomerCreateModel customerCreateModel) {
+	public void validate(CustomerCreateModel customerCreateModel) {
 		
 		LinkedHashMap<String, String> errors = initializeModelValidation(customerCreateModel);
 		
 		finalizeValidation(errors);
 	}
 	
-	public void validateIssuedBankCardCreateModel(IssuedBankCardCreateModel issuedBankCardCreateModel) {
+	public void validate(IssuedBankCardCreateModel issuedBankCardCreateModel) {
 
 		LinkedHashMap<String, String> errors = initializeModelValidation(issuedBankCardCreateModel);
 		
 		finalizeValidation(errors);
 	}
 	
-	public void validateBorrowedLoanCreateModel(BorrowedLoanCreateModel borrowedLoanCreateModel) {
+	public void validate(BorrowedLoanCreateModel borrowedLoanCreateModel) {
 		
 		LinkedHashMap<String, String> errors = initializeModelValidation(borrowedLoanCreateModel);
 		
 		finalizeValidation(errors);
 	}
 	
-	public void validateInitiatedTransactionCreateModel(InitiatedTransactionCreateModel initiatedTransactionCreateModel) {
+	public void validate(InitiatedTransactionCreateModel initiatedTransactionCreateModel) {
 		
 		LinkedHashMap<String, String> errors = initializeModelValidation(initiatedTransactionCreateModel);
 		
 		finalizeValidation(errors);
 	}
 	
-	public void validateCustomerUpdateModel(CustomerUpdateModel customerUpdateModel) {
+	public void validate(CustomerUpdateModel customerUpdateModel) {
 		
 		LinkedHashMap<String, String> errors = initializeModelValidation(customerUpdateModel);
 		
