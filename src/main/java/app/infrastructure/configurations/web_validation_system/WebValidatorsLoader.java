@@ -7,25 +7,21 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 
+import app.domain.web_validation_system.ValidatorService;
 import app.persistence.entities.web_validation_system.ValidationRule;
 import app.persistence.entities.web_validation_system.Validator;
-import app.persistence.repositories.web_validation_system.ValidationRuleRepository;
-import app.persistence.repositories.web_validation_system.ValidatorRepository;
 
 @Configuration
 public class WebValidatorsLoader {
 	
 	@Autowired
-	private ValidatorRepository validatorRepository;
-	
-	@Autowired
-	private ValidationRuleRepository validationRuleRepository;
+	private ValidatorService validatorService;
 	
 	@Bean
 	public WebValidatorsSettings webValidatorsSettings() {
 		
-		ArrayList<Validator> loadedValidators = validatorRepository.findAll();		
-		ArrayList<ValidationRule> loadedValidationRules = validationRuleRepository.findAll();
+		ArrayList<Validator> loadedValidators = validatorService.getAllValidators();		
+		ArrayList<ValidationRule> loadedValidationRules = validatorService.getAllValidationRules();
 		
 		LinkedHashMap<String, LinkedHashMap<String, ValidationRule>> transformedValidators = 
 				new LinkedHashMap<String, LinkedHashMap<String, ValidationRule>>();
@@ -46,8 +42,7 @@ public class WebValidatorsLoader {
 		}
 		
 		WebValidatorsSettings webValidatorsSettings = new WebValidatorsSettings();
-		webValidatorsSettings.setValidationRulesOfValidators(transformedValidators);
-		
+		webValidatorsSettings.setValidationRulesOfValidators(transformedValidators);		
 		return webValidatorsSettings;
 	}
 
