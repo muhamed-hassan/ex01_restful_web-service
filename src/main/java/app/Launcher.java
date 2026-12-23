@@ -11,6 +11,7 @@ import org.springframework.context.annotation.Configuration;
 public class Launcher {
 
 	public static void main(String[] args) {
+		
 		SpringApplication.run(Launcher.class, args);
 	}
 

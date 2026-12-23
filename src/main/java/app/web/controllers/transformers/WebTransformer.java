@@ -10,6 +10,7 @@ import java.util.Date;
 
 import org.springframework.beans.factory.annotation.Autowired;
 
+import app.web.controllers.models.PageModel;
 import lib.persistence.entities.Page;
 
 /**
