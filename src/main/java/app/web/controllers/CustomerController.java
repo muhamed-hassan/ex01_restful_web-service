@@ -1,7 +1,5 @@
 package app.web.controllers;
 
-import java.util.Date;
-
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -12,7 +10,10 @@ import org.springframework.web.bind.annotation.RequestMethod;
 import org.springframework.web.bind.annotation.RestController;
 
 import app.domain.CustomerService;
+import app.persistence.entities.BorrowedLoan;
 import app.persistence.entities.Customer;
+import app.persistence.entities.InitiatedTransaction;
+import app.persistence.entities.IssuedBankCard;
 import app.web.controllers.models.customer.BorrowedLoanCreateModel;
 import app.web.controllers.models.customer.CustomerCreateModel;
 import app.web.controllers.models.customer.CustomerReadModelForUpdate;
@@ -20,11 +21,11 @@ import app.web.controllers.models.customer.CustomerUpdateModel;
 import app.web.controllers.models.customer.DetailedViewOfCustomerReadModel;
 import app.web.controllers.models.customer.InitiatedTransactionCreateModel;
 import app.web.controllers.models.customer.IssuedBankCardCreateModel;
+import app.web.controllers.transformers.BorrowedLoanTransformer;
 import app.web.controllers.transformers.CustomerTransformer;
 import app.web.controllers.transformers.InitiatedTransactionTransformer;
 import app.web.controllers.transformers.IssuedBankCardTransformer;
-import app.web.controllers.transformers.LoanTransformer;
-import app.web.controllers.web_validators.CustomerValidator;
+import app.web.controllers.validators.CustomerValidator;
 
 @RequestMapping("customers")
 @RestController
@@ -40,7 +41,7 @@ public class CustomerController {
 	private IssuedBankCardTransformer issuedBankCardTransformer;
 	
 	@Autowired
-	private LoanTransformer loanTransformer;
+	private BorrowedLoanTransformer borrowedLoanTransformer;
 	
 	@Autowired
 	private InitiatedTransactionTransformer initiatedTransactionTransformer;
@@ -65,9 +66,9 @@ public class CustomerController {
 		
 		customerValidator.validate(issuedBankCardCreateModel);
 		
-		Date dateOfIssuance = issuedBankCardTransformer.toDate(issuedBankCardCreateModel.getDateOfIssuance());
+		IssuedBankCard issuedBankCard = issuedBankCardTransformer.toEntity(issuedBankCardCreateModel);
 		
-		customerService.issueBankCard(customerId, bankCardTypeId, dateOfIssuance);
+		customerService.issueBankCard(customerId, bankCardTypeId, issuedBankCard);
 		
 		return new ResponseEntity<Object>(HttpStatus.CREATED);
 	}
@@ -77,9 +78,9 @@ public class CustomerController {
 		
 		customerValidator.validate(borrowedLoanCreateModel);
 		
-		Date borrowingDate = loanTransformer.toDate(borrowedLoanCreateModel.getBorrowingDate());
+		BorrowedLoan borrowedLoan = borrowedLoanTransformer.toEntity(borrowedLoanCreateModel);
 		
-		customerService.borrowLoan(customerId, loanTypeId, borrowedLoanCreateModel.getAmount(), borrowingDate);
+		customerService.borrowLoan(customerId, loanTypeId, borrowedLoan);
 		
 		return new ResponseEntity<Object>(HttpStatus.CREATED);
 	}
@@ -89,9 +90,9 @@ public class CustomerController {
 		
 		customerValidator.validate(initiatedTransactionCreateModel);
 		
-		Date occurredOn = initiatedTransactionTransformer.toDate(initiatedTransactionCreateModel.getOccurredOn());
+		InitiatedTransaction initiatedTransaction = initiatedTransactionTransformer.toEntity(initiatedTransactionCreateModel);
 		
-		customerService.initiateTransaction(initiatorId, bankTransactionTypeId, initiatedTransactionCreateModel, occurredOn);
+		customerService.initiateTransaction(initiatorId, bankTransactionTypeId, initiatedTransactionCreateModel.getBeneficiaryAccountNumber(), initiatedTransaction);
 		
 		return new ResponseEntity<Object>(HttpStatus.CREATED);
 	}

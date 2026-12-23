@@ -11,7 +11,7 @@ import app.persistence.repositories.web_validators.ValidationRuleRepository;
 import app.persistence.repositories.web_validators.ValidatorRepository;
 
 @Service
-public class WebValidatorService {
+public class ValidatorService {
 	
 	@Autowired
 	private ValidatorRepository validatorRepository;

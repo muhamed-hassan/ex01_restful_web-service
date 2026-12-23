@@ -4,7 +4,7 @@ import java.util.LinkedHashMap;
 
 import app.persistence.entities.web_validators.ValidationRule;
 
-public class WebValidatorsSettings {
+public class ValidatorsSettings {
 	
 	private LinkedHashMap<String, LinkedHashMap<String, ValidationRule>> validationRulesOfValidators;
 

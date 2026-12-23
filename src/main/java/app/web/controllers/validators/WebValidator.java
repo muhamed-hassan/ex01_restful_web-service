@@ -1,4 +1,4 @@
-package app.web.controllers.web_validators;
+package app.web.controllers.validators;
 
 import java.lang.reflect.InvocationTargetException;
 import java.lang.reflect.Method;
@@ -8,17 +8,17 @@ import javax.annotation.PostConstruct;
 
 import org.springframework.beans.factory.annotation.Autowired;
 
-import app.infrastructure.configurations.web_validators.WebValidatorsSettings;
+import app.infrastructure.configurations.web_validators.ValidatorsSettings;
 import app.persistence.entities.web_validators.NumericValidationRule;
+import app.persistence.entities.web_validators.NumericValidationRule.ComparisonOperator;
 import app.persistence.entities.web_validators.TextualValidationRule;
 import app.persistence.entities.web_validators.ValidationRule;
-import app.persistence.entities.web_validators.NumericValidationRule.ComparisonOperator;
 import app.web.controllers.error_handler.WebValidationException;
 
 public abstract class WebValidator {
 	
 	@Autowired
-	private WebValidatorsSettings webValidatorsSettings;
+	private ValidatorsSettings validatorsSettings;
 	
 	private LinkedHashMap<String, ValidationRule> validationRules;
 	
@@ -26,7 +26,7 @@ public abstract class WebValidator {
 	public void initValidationRules() {
 		
 		LinkedHashMap<String, LinkedHashMap<String, ValidationRule>> validationRulesOfValidators = 
-				webValidatorsSettings.getValidationRulesOfValidators();
+				validatorsSettings.getValidationRulesOfValidators();
 		
 		validationRules = validationRulesOfValidators.get(this.getClass().getSimpleName());
 	}
