@@ -1,4 +1,4 @@
-package app.persistence.entities.web_validation_system;
+package app.persistence.entities.web_validators;
 
 import java.util.Objects;
 

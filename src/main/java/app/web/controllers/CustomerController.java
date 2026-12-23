@@ -24,7 +24,7 @@ import app.web.controllers.transformers.CustomerTransformer;
 import app.web.controllers.transformers.InitiatedTransactionTransformer;
 import app.web.controllers.transformers.IssuedBankCardTransformer;
 import app.web.controllers.transformers.LoanTransformer;
-import app.web.controllers.web_validation_system.CustomerValidator;
+import app.web.controllers.web_validators.CustomerValidator;
 
 @RequestMapping("customers")
 @RestController

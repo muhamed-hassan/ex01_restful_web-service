@@ -1,4 +1,4 @@
-package app.web.controllers.web_validation_system;
+package app.web.controllers.web_validators;
 
 import java.util.LinkedHashMap;
 

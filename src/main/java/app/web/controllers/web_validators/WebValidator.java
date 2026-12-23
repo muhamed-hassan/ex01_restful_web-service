@@ -1,4 +1,4 @@
-package app.web.controllers.web_validation_system;
+package app.web.controllers.web_validators;
 
 import java.lang.reflect.InvocationTargetException;
 import java.lang.reflect.Method;
@@ -8,11 +8,11 @@ import javax.annotation.PostConstruct;
 
 import org.springframework.beans.factory.annotation.Autowired;
 
-import app.infrastructure.configurations.web_validation_system.WebValidatorsSettings;
-import app.persistence.entities.web_validation_system.NumericValidationRule;
-import app.persistence.entities.web_validation_system.TextualValidationRule;
-import app.persistence.entities.web_validation_system.ValidationRule;
-import app.persistence.entities.web_validation_system.NumericValidationRule.ComparisonOperator;
+import app.infrastructure.configurations.web_validators.WebValidatorsSettings;
+import app.persistence.entities.web_validators.NumericValidationRule;
+import app.persistence.entities.web_validators.TextualValidationRule;
+import app.persistence.entities.web_validators.ValidationRule;
+import app.persistence.entities.web_validators.NumericValidationRule.ComparisonOperator;
 import app.web.controllers.error_handler.WebValidationException;
 
 public abstract class WebValidator {

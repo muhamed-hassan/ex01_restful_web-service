@@ -1,4 +1,4 @@
-package app.persistence.entities.web_validation_system;
+package app.persistence.entities.web_validators;
 
 import java.util.Objects;
 
@@ -7,25 +7,19 @@ import javax.persistence.Entity;
 import javax.persistence.GeneratedValue;
 import javax.persistence.GenerationType;
 import javax.persistence.Id;
-import javax.persistence.JoinColumn;
-import javax.persistence.ManyToOne;
 import javax.persistence.Table;
 
-@Table
+@Table(name = "web_service")
 @Entity
-public class Validator {
-
+public class WebService {
+	
 	@Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private int id;
 	
 	@Column
 	private String name;
-	
-	@ManyToOne
-    @JoinColumn(name = "web_service_id")
-	private WebService webService;
-	
+
 	public int getId() {
 		return id;
 	}
@@ -42,14 +36,6 @@ public class Validator {
 		this.name = name;
 	}
 	
-	public WebService getWebService() {
-		return webService;
-	}
-
-	public void setWebService(WebService webService) {
-		this.webService = webService;
-	}
-
 	@Override
 	public int hashCode() {
 		return Objects.hash(id);
@@ -66,8 +52,8 @@ public class Validator {
 		if (getClass() != object.getClass()) {
 			return false;
 		}
-		Validator other = (Validator) object;
+		WebService other = (WebService) object;
 		return id == other.getId();
 	}
-	
+
 }

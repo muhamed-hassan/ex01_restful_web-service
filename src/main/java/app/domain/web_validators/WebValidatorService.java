@@ -1,17 +1,17 @@
-package app.domain.web_validation_system;
+package app.domain.web_validators;
 
 import java.util.ArrayList;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
-import app.persistence.entities.web_validation_system.ValidationRule;
-import app.persistence.entities.web_validation_system.Validator;
-import app.persistence.repositories.web_validation_system.ValidationRuleRepository;
-import app.persistence.repositories.web_validation_system.ValidatorRepository;
+import app.persistence.entities.web_validators.ValidationRule;
+import app.persistence.entities.web_validators.Validator;
+import app.persistence.repositories.web_validators.ValidationRuleRepository;
+import app.persistence.repositories.web_validators.ValidatorRepository;
 
 @Service
-public class ValidatorService {
+public class WebValidatorService {
 	
 	@Autowired
 	private ValidatorRepository validatorRepository;

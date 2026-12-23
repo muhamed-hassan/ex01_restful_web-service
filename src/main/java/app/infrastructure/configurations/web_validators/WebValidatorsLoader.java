@@ -1,4 +1,4 @@
-package app.infrastructure.configurations.web_validation_system;
+package app.infrastructure.configurations.web_validators;
 
 import java.util.ArrayList;
 import java.util.LinkedHashMap;
@@ -7,21 +7,21 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 
-import app.domain.web_validation_system.ValidatorService;
-import app.persistence.entities.web_validation_system.ValidationRule;
-import app.persistence.entities.web_validation_system.Validator;
+import app.domain.web_validators.WebValidatorService;
+import app.persistence.entities.web_validators.ValidationRule;
+import app.persistence.entities.web_validators.Validator;
 
 @Configuration
 public class WebValidatorsLoader {
 	
 	@Autowired
-	private ValidatorService validatorService;
+	private WebValidatorService webValidatorService;
 	
 	@Bean
 	public WebValidatorsSettings webValidatorsSettings() {
 		
-		ArrayList<Validator> loadedValidators = validatorService.getAllValidators();		
-		ArrayList<ValidationRule> loadedValidationRules = validatorService.getAllValidationRules();
+		ArrayList<Validator> loadedValidators = webValidatorService.getAllValidators();		
+		ArrayList<ValidationRule> loadedValidationRules = webValidatorService.getAllValidationRules();
 		
 		LinkedHashMap<String, LinkedHashMap<String, ValidationRule>> transformedValidators = 
 				new LinkedHashMap<String, LinkedHashMap<String, ValidationRule>>();
