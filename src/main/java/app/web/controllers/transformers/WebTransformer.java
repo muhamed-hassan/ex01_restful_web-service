@@ -26,8 +26,10 @@ public abstract class WebTransformer<E, M> {
 		
 		E entity = null;
 		try {
-		
-			entity = getClassOfUsedEntity().getDeclaredConstructor().newInstance();
+					
+			Class<E> classOfUsedEntity = (Class<E>) ((ParameterizedType) getClass().getGenericSuperclass())
+											.getActualTypeArguments()[0];
+			entity = classOfUsedEntity.getDeclaredConstructor().newInstance();
 			
 		} catch (InstantiationException | IllegalAccessException | IllegalArgumentException | InvocationTargetException
 				| NoSuchMethodException | SecurityException e) {}
@@ -40,8 +42,10 @@ public abstract class WebTransformer<E, M> {
 		
 		M model = null;
 		try {
-			
-			model = getClassOfUsedModel().getDeclaredConstructor().newInstance();
+								
+			Class<M> classOfUsedModel = (Class<M>) ((ParameterizedType) getClass().getGenericSuperclass())
+											.getActualTypeArguments()[1]; 
+			model = classOfUsedModel.getDeclaredConstructor().newInstance();
 
 			Field[] fieldsOfEntityUnderTransformation = entity.getClass().getDeclaredFields();
 			for (int cursor = 0; cursor < fieldsOfEntityUnderTransformation.length; cursor++) {
@@ -50,7 +54,7 @@ public abstract class WebTransformer<E, M> {
 				sourceField.setAccessible(true); 
 				Object sourceValue = sourceField.get(entity);
 				
-				Field destinationField = getClassOfUsedModel().getDeclaredField(sourceField.getName());
+				Field destinationField = classOfUsedModel.getDeclaredField(sourceField.getName());
 				destinationField.setAccessible(true);
 				destinationField.set(model, sourceValue);
 			}
@@ -118,16 +122,6 @@ public abstract class WebTransformer<E, M> {
 	
 		String textualValue = simpleDateFormat.format(date);
 		return textualValue;
-	}
-	
-	private Class<E> getClassOfUsedEntity() {
-		
-		return (Class<E>) ((ParameterizedType) getClass().getGenericSuperclass()).getActualTypeArguments()[0];
-	}
-
-	private Class<M> getClassOfUsedModel() {
-		
-		return (Class<M>) ((ParameterizedType) getClass().getGenericSuperclass()).getActualTypeArguments()[1];
 	}
 
 }
