@@ -9,6 +9,7 @@ import app.web.controllers.models.customer.CustomerCreateModel;
 import app.web.controllers.models.customer.CustomerUpdateModel;
 import app.web.controllers.models.customer.InitiatedTransactionCreateModel;
 import app.web.controllers.models.customer.IssuedBankCardCreateModel;
+import lib.web.controllers.validators.WebValidator;
 
 @Component
 public class CustomerValidator extends WebValidator {

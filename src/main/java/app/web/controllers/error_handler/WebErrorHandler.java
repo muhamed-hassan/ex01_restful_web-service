@@ -8,6 +8,7 @@ import org.springframework.web.bind.annotation.ControllerAdvice;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 
 import app.domain.exceptions.DomainValidationException;
+import lib.web.controllers.error_handler.WebValidationException;
 
 @ControllerAdvice
 public class WebErrorHandler {
