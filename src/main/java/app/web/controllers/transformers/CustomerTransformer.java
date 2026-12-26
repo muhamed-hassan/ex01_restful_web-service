@@ -14,6 +14,7 @@ import app.web.controllers.models.customer.CustomerReadModelForUpdate;
 import app.web.controllers.models.customer.DetailedViewOfCustomerReadModel;
 import app.web.controllers.models.customer.InitiatedTransactionReadModel;
 import app.web.controllers.models.customer.IssuedBankCardReadModel;
+import lib.web.controllers.transformers.WebTransformer;
 
 @Component
 public class CustomerTransformer extends WebTransformer<Customer, Object> {

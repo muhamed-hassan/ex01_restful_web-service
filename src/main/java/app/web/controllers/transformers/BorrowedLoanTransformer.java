@@ -5,6 +5,7 @@ import org.springframework.stereotype.Component;
 import app.persistence.entities.BorrowedLoan;
 import app.web.controllers.models.customer.BorrowedLoanCreateModel;
 import app.web.controllers.models.customer.BorrowedLoanReadModel;
+import lib.web.controllers.transformers.WebTransformer;
 
 @Component
 public class BorrowedLoanTransformer extends WebTransformer<BorrowedLoan, BorrowedLoanReadModel> {

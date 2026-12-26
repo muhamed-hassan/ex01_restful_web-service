@@ -1,1 +1,4 @@
-org.springframework.boot.autoconfigure.EnableAutoConfiguration=lib.infrastructure.configurations.web_validators.ValidatorsLoader
+org.springframework.boot.autoconfigure.EnableAutoConfiguration=\
+	lib.infrastructure.configurations.DateFormatSettings,\
+	lib.infrastructure.configurations.web_validators.ValidatorsLoader
+	
