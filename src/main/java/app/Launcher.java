@@ -14,7 +14,7 @@ import org.springframework.context.annotation.Configuration;
 })
 @EntityScan(basePackages = {
 		"app.persistence.entities",
-		"lib.persistence.entities.web_validators"
+		"lib.persistence.entities"
 })
 public class Launcher {
 
