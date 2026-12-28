@@ -3,6 +3,8 @@ package app.web.controllers.transformers;
 import java.util.ArrayList;
 import java.util.Date;
 
+import javax.persistence.Tuple;
+
 import org.springframework.stereotype.Component;
 
 import app.persistence.entities.BankAccountInformation;
@@ -50,51 +52,51 @@ public class CustomerTransformer extends WebTransformer<Customer, Object> {
 		detailedViewOfCustomerReadModel.setEmail((String) rawRecord[4]);
 		detailedViewOfCustomerReadModel.setMailingAddress((String) rawRecord[5]);		
 		detailedViewOfCustomerReadModel.setIban((String) rawRecord[6]);
-		detailedViewOfCustomerReadModel.setBalance((float) rawRecord[7]);
+		detailedViewOfCustomerReadModel.setBalance((Float) rawRecord[7]);
 		detailedViewOfCustomerReadModel.setJoinedOn(toTextualValue((Date) rawRecord[8]));
 		
 		ArrayList<IssuedBankCardReadModel> last5IssuedBankCards = new ArrayList<IssuedBankCardReadModel>(); 
-		ArrayList<Object[]> rawDataOfIssuedBankCards = (ArrayList<Object[]>) rawRecord[9];
+		ArrayList<Tuple> rawDataOfIssuedBankCards = (ArrayList<Tuple>) rawRecord[9];
 		for (int cursor = 0; cursor < rawDataOfIssuedBankCards.size(); cursor++) {
 			
-			Object[] currentIssuedBankCard = rawDataOfIssuedBankCards.get(cursor);
+			Tuple tuple = rawDataOfIssuedBankCards.get(cursor);
 			
 			IssuedBankCardReadModel issuedBankCardReadModel = new IssuedBankCardReadModel();
-			issuedBankCardReadModel.setId((int) currentIssuedBankCard[0]);						
-			issuedBankCardReadModel.setDateOfIssuance(toTextualValue((Date) currentIssuedBankCard[1]));
-			issuedBankCardReadModel.setType((String) currentIssuedBankCard[2]);
+			issuedBankCardReadModel.setId(tuple.get(0, Integer.class));						
+			issuedBankCardReadModel.setDateOfIssuance(toTextualValue(tuple.get(1, Date.class)));
+			issuedBankCardReadModel.setType(tuple.get(2, String.class));
 			
 			last5IssuedBankCards.add(issuedBankCardReadModel);
 		}
 		detailedViewOfCustomerReadModel.setLast5IssuedBankCards(last5IssuedBankCards);
 		
 		ArrayList<BorrowedLoanReadModel> last5BorrowedLoans = new ArrayList<BorrowedLoanReadModel>(); 
-		ArrayList<Object[]> rawDataOfBorrowedLoans = (ArrayList<Object[]>) rawRecord[10];
+		ArrayList<Tuple> rawDataOfBorrowedLoans = (ArrayList<Tuple>) rawRecord[10];
 		for (int cursor = 0; cursor < rawDataOfBorrowedLoans.size(); cursor++) {
 			
-			Object[] currentBorrowedLoan = rawDataOfBorrowedLoans.get(cursor);
+			Tuple tuple = rawDataOfBorrowedLoans.get(cursor);
 			
 			BorrowedLoanReadModel borrowedLoanReadModel = new BorrowedLoanReadModel();
-			borrowedLoanReadModel.setId((int) currentBorrowedLoan[0]);
-			borrowedLoanReadModel.setAmount((float) currentBorrowedLoan[1]);			
-			borrowedLoanReadModel.setBorrowingDate(toTextualValue((Date) currentBorrowedLoan[2]));
-			borrowedLoanReadModel.setType((String) currentBorrowedLoan[3]);
+			borrowedLoanReadModel.setId(tuple.get(0, Integer.class));
+			borrowedLoanReadModel.setAmount(tuple.get(1, Float.class));			
+			borrowedLoanReadModel.setBorrowingDate(toTextualValue(tuple.get(2, Date.class)));
+			borrowedLoanReadModel.setType(tuple.get(3, String.class));
 			
 			last5BorrowedLoans.add(borrowedLoanReadModel);
 		}
 		detailedViewOfCustomerReadModel.setLast5BorrowedLoans(last5BorrowedLoans);
 		
 		ArrayList<InitiatedTransactionReadModel> last5InitiatedTransactions = new ArrayList<InitiatedTransactionReadModel>();
-		ArrayList<Object[]> rawDataOfTransactions = (ArrayList<Object[]>) rawRecord[11];
+		ArrayList<Tuple> rawDataOfTransactions = (ArrayList<Tuple>) rawRecord[11];
 		for (int cursor = 0; cursor < rawDataOfTransactions.size(); cursor++) {
 			
-			Object[] currentTransaction = rawDataOfTransactions.get(cursor);
+			Tuple tuple = rawDataOfTransactions.get(cursor);
 			
 			InitiatedTransactionReadModel transactionReadModel = new InitiatedTransactionReadModel();
-			transactionReadModel.setId((int) currentTransaction[0]);
-			transactionReadModel.setAmount((float) currentTransaction[1]);						
-			transactionReadModel.setOccurredOn(toTextualValue((Date) currentTransaction[2]));
-			transactionReadModel.setType((String) currentTransaction[3]);
+			transactionReadModel.setId(tuple.get(0, Integer.class));
+			transactionReadModel.setAmount(tuple.get(1, Float.class));						
+			transactionReadModel.setOccurredOn(toTextualValue(tuple.get(2, Date.class)));
+			transactionReadModel.setType(tuple.get(3, String.class));
 			
 			last5InitiatedTransactions.add(transactionReadModel);
 		}
@@ -103,13 +105,12 @@ public class CustomerTransformer extends WebTransformer<Customer, Object> {
 		return detailedViewOfCustomerReadModel;
 	}
 	
-	public CustomerReadModelForUpdate toUpdateViewOfCustomerReadModel(Object[] rawRecord) {
+	public CustomerReadModelForUpdate toUpdateViewOfCustomerReadModel(Tuple rawRecord) {
 		
 		CustomerReadModelForUpdate customerReadModelForUpdate = new CustomerReadModelForUpdate();
-		customerReadModelForUpdate.setMobile((String) rawRecord[0]);
-		customerReadModelForUpdate.setEmail((String) rawRecord[1]);
-		customerReadModelForUpdate.setMailingAddress((String) rawRecord[2]);
-		
+		customerReadModelForUpdate.setMobile(rawRecord.get(0, String.class));
+		customerReadModelForUpdate.setEmail(rawRecord.get(1, String.class));
+		customerReadModelForUpdate.setMailingAddress(rawRecord.get(2, String.class));		
 		return customerReadModelForUpdate;
 	}
 

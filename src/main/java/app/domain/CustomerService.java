@@ -1,8 +1,11 @@
 package app.domain;
 
 import java.util.ArrayList;
+import java.util.Date;
 import java.util.LinkedHashMap;
 import java.util.Random;
+
+import javax.persistence.Tuple;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
@@ -160,45 +163,41 @@ public class CustomerService {
 	
 	public Object[] getDetailedViewOfCustomerInformation(int customerId) {
 				
-		Object[] rawRecordPart1 = customerRepository.findDetailedViewOfCustomerInformation(customerId);
+		Tuple rawRecordPart1 = customerRepository.findDetailedViewOfCustomerInformation(customerId);
 		
-		IbanConfiguration ibanConfiguration = ibanConfigurationRepository.findById(1);		
-		rawRecordPart1[6] = toIban(ibanConfiguration, (String) rawRecordPart1[6]); 
-		
+		IbanConfiguration ibanConfiguration = ibanConfigurationRepository.findById(1);		 
 		
 		Object[] rawRecordPart2 = new Object[3];
 		
-		ArrayList<Object[]> rawDataOfIssuedBankCards = issuedBankCardRepository.findTheLast5IssuedBankCardsThatBelongsToCustomerOf(customerId);
+		ArrayList<Tuple> rawDataOfIssuedBankCards = issuedBankCardRepository.findTheLast5IssuedBankCardsThatBelongsToCustomerOf(customerId);
 		rawRecordPart2[0] = rawDataOfIssuedBankCards;
 		
-		ArrayList<Object[]> rawDataOfBorrowedLoans = borrowedLoanRepository.findTheLast5BorrowedLoansThatBelongsToCustomerOf(customerId);
+		ArrayList<Tuple> rawDataOfBorrowedLoans = borrowedLoanRepository.findTheLast5BorrowedLoansThatBelongsToCustomerOf(customerId);
 		rawRecordPart2[1] = rawDataOfBorrowedLoans;
 		
-		ArrayList<Object[]> rawDataOfInitiatedTransactions = initiatedTransactionRepository.findTheLast5InitiatedTransactionsThatBelongsToCustomerOf(customerId);
+		ArrayList<Tuple> rawDataOfInitiatedTransactions = initiatedTransactionRepository.findTheLast5InitiatedTransactionsThatBelongsToCustomerOf(customerId);
 		rawRecordPart2[2] = rawDataOfInitiatedTransactions;
 		
 		
 		Object[] rawRecord = new Object[12];
-		rawRecord[0] = rawRecordPart1[0];
-		rawRecord[1] = rawRecordPart1[1];
-		rawRecord[2] = rawRecordPart1[2];
-		rawRecord[3] = rawRecordPart1[3];
-		rawRecord[4] = rawRecordPart1[4];
-		rawRecord[5] = rawRecordPart1[5];
-		rawRecord[6] = rawRecordPart1[6];
-		rawRecord[7] = rawRecordPart1[7];
-		rawRecord[8] = rawRecordPart1[8];
+		rawRecord[0] = rawRecordPart1.get(0, String.class);
+		rawRecord[1] = rawRecordPart1.get(1, String.class);
+		rawRecord[2] = rawRecordPart1.get(2, Date.class);
+		rawRecord[3] = rawRecordPart1.get(3, String.class);
+		rawRecord[4] = rawRecordPart1.get(4, String.class);
+		rawRecord[5] = rawRecordPart1.get(5, String.class);
+		rawRecord[6] = toIban(ibanConfiguration, rawRecordPart1.get(6, String.class));
+		rawRecord[7] = rawRecordPart1.get(7, Float.class);
+		rawRecord[8] = rawRecordPart1.get(8, Date.class);
 		rawRecord[9] = rawRecordPart2[0];
 		rawRecord[10] = rawRecordPart2[1];
-		rawRecord[11] = rawRecordPart2[2];
-		
+		rawRecord[11] = rawRecordPart2[2];		
 		return rawRecord;
 	}
 	
-	public Object[] getUpdateViewOfCustomerInformation(int customerId) {
+	public Tuple getUpdateViewOfCustomerInformation(int customerId) {
 		
-		Object[] rawRecord = customerRepository.findUpdateViewOfCustomerInformation(customerId);
-		
+		Tuple rawRecord = customerRepository.findUpdateViewOfCustomerInformation(customerId);		
 		return rawRecord;
 	}
 	

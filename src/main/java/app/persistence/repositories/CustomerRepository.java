@@ -2,6 +2,8 @@ package app.persistence.repositories;
 
 import java.util.LinkedHashSet;
 
+import javax.persistence.Tuple;
+
 import org.springframework.stereotype.Repository;
 
 import app.persistence.entities.Customer;
@@ -11,7 +13,7 @@ import lib.persistence.repositories.BaseRepository;
 @Repository
 public class CustomerRepository extends BaseRepository<Customer> {
 	
-	public Object[] findDetailedViewOfCustomerInformation(int customerId) {
+	public Tuple findDetailedViewOfCustomerInformation(int customerId) {
 		
 		LinkedHashSet<String> pathsOfFields = new LinkedHashSet<String>();
 		pathsOfFields.add("customer.name");
@@ -24,20 +26,18 @@ public class CustomerRepository extends BaseRepository<Customer> {
 		pathsOfFields.add("customer.bankAccountInformation.balance");
 		pathsOfFields.add("customer.joinedOn");
 		
-		Object[] rawRecord = findById(customerId, pathsOfFields);
-		
+		Tuple rawRecord = findById(customerId, pathsOfFields);		
 		return rawRecord;
 	}
 	
-	public Object[] findUpdateViewOfCustomerInformation(int customerId) {
+	public Tuple findUpdateViewOfCustomerInformation(int customerId) {
 		
 		LinkedHashSet<String> pathsOfFields = new LinkedHashSet<String>();
 		pathsOfFields.add("customer.contactInformation.mobile");
 		pathsOfFields.add("customer.contactInformation.email");
 		pathsOfFields.add("customer.contactInformation.mailingAddress");
 		
-		Object[] rawRecord = findById(customerId, pathsOfFields);
-		
+		Tuple rawRecord = findById(customerId, pathsOfFields);		
 		return rawRecord;
 	}
 	
@@ -50,7 +50,6 @@ public class CustomerRepository extends BaseRepository<Customer> {
 		Customer loadedCustomer = entityManager.createQuery(query, Customer.class)
 												.setParameter("accountNumberParam", accountNumber)
 												.getSingleResult();	
-
 		return loadedCustomer;
 	}
 	

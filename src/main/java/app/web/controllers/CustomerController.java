@@ -1,5 +1,7 @@
 package app.web.controllers;
 
+import javax.persistence.Tuple;
+
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -110,7 +112,7 @@ public class CustomerController {
 	@RequestMapping(method = RequestMethod.GET, value = "{customerId}/read-only-update-view")
 	public ResponseEntity<CustomerReadModelForUpdate> getUpdateViewOfCustomerInformation(@PathVariable int customerId) {
 		
-		Object[] rawRecord = customerService.getUpdateViewOfCustomerInformation(customerId);
+		Tuple rawRecord = customerService.getUpdateViewOfCustomerInformation(customerId);
 				
 		CustomerReadModelForUpdate briefCustomerReadModel = customerTransformer.toUpdateViewOfCustomerReadModel(rawRecord);
 		
