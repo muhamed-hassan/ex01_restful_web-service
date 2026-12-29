@@ -52,7 +52,7 @@ public class CustomerController {
 	private CustomerService customerService;
 	
 	@RequestMapping(method = RequestMethod.POST)
-	public ResponseEntity<Object> openBankAccount(@RequestBody CustomerCreateModel customerCreateModel) {
+	public ResponseEntity<Void> openBankAccount(@RequestBody CustomerCreateModel customerCreateModel) {
 		
 		customerValidator.validate(customerCreateModel);	
 		
@@ -60,11 +60,11 @@ public class CustomerController {
 		
 		customerService.openBankAccount(customer);
 		
-		return new ResponseEntity<Object>(HttpStatus.CREATED);
+		return new ResponseEntity<Void>(HttpStatus.CREATED);
 	}
 	
 	@RequestMapping(method = RequestMethod.POST, value = "{customerId}/new-bank-cards/{bankCardTypeId}")
-	public ResponseEntity<Object> issueBankCard(@PathVariable int customerId, @PathVariable int bankCardTypeId, @RequestBody IssuedBankCardCreateModel issuedBankCardCreateModel) {
+	public ResponseEntity<Void> issueBankCard(@PathVariable int customerId, @PathVariable int bankCardTypeId, @RequestBody IssuedBankCardCreateModel issuedBankCardCreateModel) {
 		
 		customerValidator.validate(issuedBankCardCreateModel);
 		
@@ -72,11 +72,11 @@ public class CustomerController {
 		
 		customerService.issueBankCard(customerId, bankCardTypeId, issuedBankCard);
 		
-		return new ResponseEntity<Object>(HttpStatus.CREATED);
+		return new ResponseEntity<Void>(HttpStatus.CREATED);
 	}
 	
 	@RequestMapping(method = RequestMethod.POST, value = "{customerId}/new-loans/{loanTypeId}")
-	public ResponseEntity<Object> borrowLoan(@PathVariable int customerId, @PathVariable int loanTypeId, @RequestBody BorrowedLoanCreateModel borrowedLoanCreateModel) {
+	public ResponseEntity<Void> borrowLoan(@PathVariable int customerId, @PathVariable int loanTypeId, @RequestBody BorrowedLoanCreateModel borrowedLoanCreateModel) {
 		
 		customerValidator.validate(borrowedLoanCreateModel);
 		
@@ -84,11 +84,11 @@ public class CustomerController {
 		
 		customerService.borrowLoan(customerId, loanTypeId, borrowedLoan);
 		
-		return new ResponseEntity<Object>(HttpStatus.CREATED);
+		return new ResponseEntity<Void>(HttpStatus.CREATED);
 	}
 	
 	@RequestMapping(method = RequestMethod.POST, value = "{initiatorId}/new-transactions/{bankTransactionTypeId}")
-	public ResponseEntity<Object> initiateTransaction(@PathVariable int initiatorId, @PathVariable int bankTransactionTypeId, @RequestBody InitiatedTransactionCreateModel initiatedTransactionCreateModel) {
+	public ResponseEntity<Void> initiateTransaction(@PathVariable int initiatorId, @PathVariable int bankTransactionTypeId, @RequestBody InitiatedTransactionCreateModel initiatedTransactionCreateModel) {
 		
 		customerValidator.validate(initiatedTransactionCreateModel);
 		
@@ -96,7 +96,7 @@ public class CustomerController {
 		
 		customerService.initiateTransaction(initiatorId, bankTransactionTypeId, initiatedTransactionCreateModel.getBeneficiaryAccountNumber(), initiatedTransaction);
 		
-		return new ResponseEntity<Object>(HttpStatus.CREATED);
+		return new ResponseEntity<Void>(HttpStatus.CREATED);
 	}
 	
 	@RequestMapping(method = RequestMethod.GET, value = "{customerId}/read-only-detailed-view")
@@ -120,13 +120,13 @@ public class CustomerController {
 	}
 	
 	@RequestMapping(method = RequestMethod.PUT, value = "{customerId}")
-	public ResponseEntity<Object> updateCustomerInformation(@PathVariable int customerId, @RequestBody CustomerUpdateModel customerUpdateModel) {
+	public ResponseEntity<Void> updateCustomerInformation(@PathVariable int customerId, @RequestBody CustomerUpdateModel customerUpdateModel) {
 
 		customerValidator.validate(customerUpdateModel);
 		
 		customerService.updateCustomerInformation(customerId, customerUpdateModel);
 		
-		return new ResponseEntity<Object>(HttpStatus.NO_CONTENT);
+		return new ResponseEntity<Void>(HttpStatus.NO_CONTENT);
 	}
 	
 }
